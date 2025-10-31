@@ -1,34 +1,40 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import Dashboard from './components/Dashboard'
+import MobileScanner from './components/MobileScanner'
+import Navigation from './components/Navigation'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
+    
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <Router>
+      <div className="min-h-screen bg-gray-50">
+        <Navigation isMobile={isMobile} />
+        
+        <main className={`${isMobile ? 'pt-16' : 'pt-20'}`}>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/scanner" element={<MobileScanner />} />
+            <Route path="/inventory" element={<div className="p-4">Inventory Management</div>} />
+            <Route path="/locations" element={<div className="p-4">Location Management</div>} />
+            <Route path="/orders" element={<div className="p-4">Order Management</div>} />
+            <Route path="/reports" element={<div className="p-4">Reports & Analytics</div>} />
+          </Routes>
+        </main>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </Router>
   )
 }
 

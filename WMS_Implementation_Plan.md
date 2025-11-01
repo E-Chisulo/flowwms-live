@@ -2,6 +2,26 @@
 
 > **⚠️ IMPORTANT**: Update this document as we make progress through each phase. Always commit to git after completing key milestones or major changes.
 
+## Project Rules & Standards
+
+### Development Environment
+- **Node Version**: Always use Node.js 20+ (`nvm use 20`)
+- **Package Manager**: npm (comes with Node 20)
+
+### UI/UX Standards
+- **Icons**: Use Lucide React icons only - NO emojis for professional appearance
+- **Design**: Maintain enterprise-grade, professional look and feel
+- **Responsiveness**: Mobile-first design with desktop optimization
+- **Branding**: Consistent FlowWMS Live branding throughout
+
+### Code Standards
+- **Language**: JavaScript (not TypeScript for this project)
+- **Styling**: Tailwind CSS v3 for consistent design system
+- **Components**: Functional components with hooks
+- **File Structure**: Organized component-based architecture
+
+---
+
 ## Project Overview
 Full-featured web-based WMS with barcode generation, label printing, real-time inventory tracking, and mobile scanner integration.
 

@@ -1,3 +1,17 @@
+import { 
+  Package, 
+  Building2, 
+  ClipboardList, 
+  AlertTriangle,
+  Plus,
+  MapPin,
+  CheckSquare,
+  Printer,
+  CheckCircle,
+  Smartphone,
+  AlertCircle
+} from 'lucide-react'
+
 const Dashboard = () => {
   const stats = [
     { label: 'Total Items', value: '1,234', change: '+12%', color: 'text-green-600' },
@@ -36,17 +50,21 @@ const Dashboard = () => {
         <div className="card">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
           <div className="space-y-3">
-            <button className="w-full btn-primary text-left">
-              📦 Receive New Inventory
+            <button className="w-full btn-primary text-left flex items-center space-x-2">
+              <Package size={18} />
+              <span>Receive New Inventory</span>
             </button>
-            <button className="w-full btn-secondary text-left">
-              🏢 Add New Location
+            <button className="w-full btn-secondary text-left flex items-center space-x-2">
+              <Building2 size={18} />
+              <span>Add New Location</span>
             </button>
-            <button className="w-full btn-secondary text-left">
-              📋 Create Pick List
+            <button className="w-full btn-secondary text-left flex items-center space-x-2">
+              <ClipboardList size={18} />
+              <span>Create Pick List</span>
             </button>
-            <button className="w-full btn-secondary text-left">
-              🏷️ Print Labels
+            <button className="w-full btn-secondary text-left flex items-center space-x-2">
+              <Printer size={18} />
+              <span>Print Labels</span>
             </button>
           </div>
         </div>
@@ -55,21 +73,21 @@ const Dashboard = () => {
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Recent Activity</h2>
           <div className="space-y-3">
             <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-              <span className="text-green-600">✓</span>
+              <CheckCircle className="text-green-600" size={16} />
               <div>
                 <p className="text-sm font-medium">Item WMS-20241101-00001 received</p>
                 <p className="text-xs text-gray-500">2 minutes ago</p>
               </div>
             </div>
             <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-              <span className="text-blue-600">📱</span>
+              <Smartphone className="text-blue-600" size={16} />
               <div>
                 <p className="text-sm font-medium">Location A-01-S02-B03 scanned</p>
                 <p className="text-xs text-gray-500">5 minutes ago</p>
               </div>
             </div>
             <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-              <span className="text-yellow-600">⚠️</span>
+              <AlertCircle className="text-yellow-600" size={16} />
               <div>
                 <p className="text-sm font-medium">Low stock alert: Widget ABC</p>
                 <p className="text-xs text-gray-500">10 minutes ago</p>

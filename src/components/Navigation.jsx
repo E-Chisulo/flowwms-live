@@ -17,6 +17,7 @@ const Navigation = ({ isMobile }) => {
 
   const navItems = [
     { path: '/', label: 'Dashboard', icon: BarChart3 },
+    { path: '/receiving', label: 'Receiving', icon: Package },
     { path: '/scanner', label: 'Scanner', icon: Smartphone },
     { path: '/inventory', label: 'Inventory', icon: Package },
     { path: '/locations', label: 'Locations', icon: Building2 },

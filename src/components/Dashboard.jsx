@@ -1,3 +1,5 @@
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   Package, 
   Building2, 
@@ -11,14 +13,47 @@ import {
   Smartphone,
   AlertCircle
 } from 'lucide-react'
+import { getLocations } from '../services/locationService';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '../firebase/config';
 
 const Dashboard = () => {
-  const stats = [
-    { label: 'Total Items', value: '1,234', change: '+12%', color: 'text-green-600' },
-    { label: 'Active Locations', value: '456', change: '+3%', color: 'text-green-600' },
-    { label: 'Pending Orders', value: '89', change: '-5%', color: 'text-red-600' },
-    { label: 'Low Stock Items', value: '23', change: '+2', color: 'text-yellow-600' },
-  ]
+  const [stats, setStats] = useState([
+    { label: 'Total Locations', value: '0', change: '', color: 'text-blue-600' },
+    { label: 'Active Pallets', value: '0', change: '', color: 'text-green-600' },
+    { label: 'Occupied Locations', value: '0', change: '', color: 'text-yellow-600' },
+    { label: 'Available Locations', value: '0', change: '', color: 'text-green-600' },
+  ]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadStats();
+  }, []);
+
+  const loadStats = async () => {
+    try {
+      // Get locations
+      const locations = await getLocations();
+      const totalLocations = locations.length;
+      const occupiedLocations = locations.filter(loc => loc.status === 'occupied').length;
+      const availableLocations = totalLocations - occupiedLocations;
+
+      // Get pallets
+      const palletsSnapshot = await getDocs(collection(db, 'pallets'));
+      const totalPallets = palletsSnapshot.size;
+
+      setStats([
+        { label: 'Total Locations', value: totalLocations.toString(), change: '', color: 'text-blue-600' },
+        { label: 'Active Pallets', value: totalPallets.toString(), change: '', color: 'text-green-600' },
+        { label: 'Occupied Locations', value: occupiedLocations.toString(), change: '', color: 'text-yellow-600' },
+        { label: 'Available Locations', value: availableLocations.toString(), change: '', color: 'text-green-600' },
+      ]);
+    } catch (error) {
+      console.error('Error loading stats:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -35,7 +70,9 @@ const Dashboard = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">{stat.label}</p>
-                <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
+                <p className="text-2xl font-bold text-gray-900">
+                  {loading ? '...' : stat.value}
+                </p>
               </div>
               <div className={`text-sm font-medium ${stat.color}`}>
                 {stat.change}
@@ -50,18 +87,18 @@ const Dashboard = () => {
         <div className="card">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
           <div className="space-y-3">
-            <button className="w-full btn-primary text-left flex items-center space-x-2">
+            <Link to="/receiving" className="w-full btn-primary text-left flex items-center space-x-2">
               <Package size={18} />
               <span>Receive New Inventory</span>
-            </button>
-            <button className="w-full btn-secondary text-left flex items-center space-x-2">
+            </Link>
+            <Link to="/locations" className="w-full btn-secondary text-left flex items-center space-x-2">
               <Building2 size={18} />
-              <span>Add New Location</span>
-            </button>
-            <button className="w-full btn-secondary text-left flex items-center space-x-2">
-              <ClipboardList size={18} />
-              <span>Create Pick List</span>
-            </button>
+              <span>Manage Locations</span>
+            </Link>
+            <Link to="/mobile" className="w-full btn-secondary text-left flex items-center space-x-2">
+              <Smartphone size={18} />
+              <span>Mobile Scanner</span>
+            </Link>
             <button className="w-full btn-secondary text-left flex items-center space-x-2">
               <Printer size={18} />
               <span>Print Labels</span>
